@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T01:06:34.498Z",
+  "updatedAt": "2026-11-30T01:07:06.623Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -602,18 +602,6 @@
       "price": "0.00"
     },
     {
-      "skuKey": "办公用品:::中性笔:::",
-      "code": "0203261120003001",
-      "name": "中性笔",
-      "spec": "",
-      "unit": "支",
-      "category": "办公用品",
-      "available": 30,
-      "vendor": "上海玺政文化用品",
-      "location": "仓库",
-      "price": "5.81"
-    },
-    {
       "skuKey": "办公用品:::中性笔:::红",
       "code": "0203260827000402",
       "name": "中性笔",
@@ -728,19 +716,19 @@
       "spec": "农夫山泉",
       "unit": "箱",
       "category": "水饮",
-      "available": 12,
+      "available": 10,
       "vendor": "叶利辉",
       "location": "仓库、食堂",
-      "price": "28.33"
+      "price": "31.00"
     },
     {
       "skuKey": "水饮:::桶装水:::19L",
-      "code": "0408261109001201",
+      "code": "0408261118000201",
       "name": "桶装水",
       "spec": "19L",
       "unit": "桶",
       "category": "水饮",
-      "available": 12,
+      "available": 7,
       "vendor": "叶利辉",
       "location": "仓库、食堂",
       "price": "20.00"
