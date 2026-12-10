@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T07:52:31.184Z",
+  "updatedAt": "2026-12-10T08:52:32.137Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -740,7 +740,7 @@
       "spec": "19L",
       "unit": "桶",
       "category": "水饮",
-      "available": 5,
+      "available": 4,
       "vendor": "叶利辉",
       "location": "仓库、食堂",
       "price": "20.00"
@@ -752,7 +752,7 @@
       "spec": "88抽",
       "unit": "包",
       "category": "纸品",
-      "available": 58,
+      "available": 52,
       "vendor": "山姆",
       "location": "仓库",
       "price": "3.00"
