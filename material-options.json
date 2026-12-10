@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T01:01:05.988Z",
+  "updatedAt": "2026-12-10T07:52:31.184Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -723,12 +723,12 @@
     },
     {
       "skuKey": "水饮:::瓶装水:::农夫山泉",
-      "code": "0408261130000201",
+      "code": "0408261203001001",
       "name": "瓶装水",
       "spec": "农夫山泉",
       "unit": "箱",
       "category": "水饮",
-      "available": 11,
+      "available": 10,
       "vendor": "叶利辉",
       "location": "仓库、食堂",
       "price": "35.00"
@@ -776,7 +776,7 @@
       "spec": "110抽",
       "unit": "包",
       "category": "纸品",
-      "available": 69,
+      "available": 66,
       "vendor": "山姆",
       "location": "仓库",
       "price": "2.08"
