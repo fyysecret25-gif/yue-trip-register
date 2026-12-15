@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T08:24:05.813Z",
+  "updatedAt": "2026-12-15T00:57:13.794Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -758,25 +758,13 @@
       "price": "3.00"
     },
     {
-      "skuKey": "纸品:::抽纸.MM:::100抽",
-      "code": "0612260824000901",
-      "name": "抽纸.MM",
-      "spec": "100抽",
-      "unit": "包",
-      "category": "纸品",
-      "available": 1,
-      "vendor": "山姆",
-      "location": "仓库",
-      "price": "1.67"
-    },
-    {
       "skuKey": "纸品:::抽纸.MM:::110抽",
       "code": "0213261026016801",
       "name": "抽纸.MM",
       "spec": "110抽",
       "unit": "包",
       "category": "纸品",
-      "available": 66,
+      "available": 19,
       "vendor": "山姆",
       "location": "仓库",
       "price": "2.08"
