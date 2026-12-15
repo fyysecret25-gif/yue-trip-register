@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T01:13:04.567Z",
+  "updatedAt": "2026-12-15T01:17:42.657Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -752,7 +752,7 @@
       "spec": "88抽",
       "unit": "包",
       "category": "纸品",
-      "available": 51,
+      "available": 50,
       "vendor": "山姆",
       "location": "仓库",
       "price": "3.00"
@@ -776,7 +776,7 @@
       "spec": "德祐",
       "unit": "包",
       "category": "纸品",
-      "available": 2,
+      "available": 1,
       "vendor": "交接",
       "location": "仓库",
       "price": "0.00"
