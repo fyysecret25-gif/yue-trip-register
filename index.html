@@ -1187,7 +1187,7 @@
   </div>
 
   </div>
-  <script>window.__TRIP_PUBLIC__={"ntfyServer":"https://ntfy.sh","ntfyTopic":"yue-trip-lk56m7z8ray1fq293p4d","company":"中铁十八局集团南方工程有限公司","needAccessCode":true,"vehicles":[{"plate":"粤B171TN","model":"GL8"},{"plate":"粤A7A07K","model":"GL8"},{"plate":"粤SN18R0","model":"GL8"},{"plate":"其他","model":""}],"handlers":["杨长京","赵君辉","王涛","王惠建","张凌源","刘伟英","唐立新","肖兵","杜琛","乔石","范未鹏","李新纪","王昊天","后红刚","符乐","张跳","唐康生"],"accessCodes":[{"code":"ycj330","name":"杨长京"},{"code":"zjh355","name":"赵君辉"},{"code":"wt0765","name":"王涛"},{"code":"whj656","name":"王惠建"},{"code":"zly358","name":"张凌源"},{"code":"lwy858","name":"刘伟英"},{"code":"tlx957","name":"唐立新"},{"code":"xb0193","name":"肖兵"},{"code":"dc0775","name":"杜琛"},{"code":"qs0588","name":"乔石"},{"code":"fwp897","name":"范未鹏"},{"code":"lxj923","name":"李新纪"},{"code":"wht881","name":"王昊天"},{"code":"fy0225","name":"符乐"},{"code":"tks862","name":"唐康生"},{"code":"zt0658","name":"张跳"},{"code":"txt883","name":"唐小涛"},{"code":"dfs687","name":"杜方帅"},{"code":"hhg510","name":"后红刚"}],"cloudQueue":{"enabled":false,"baseUrl":"https://office-queue.fyysecret25.workers.dev"},"updatedAt":"2026-11-30T03:24:35.626Z"};</script>
+  <script>window.__TRIP_PUBLIC__={"ntfyServer":"https://ntfy.sh","ntfyPublishServers":["https://ntfy.envs.net","https://ntfy.sh"],"ntfyTopic":"yue-trip-lk56m7z8ray1fq293p4d","company":"中铁十八局集团南方工程有限公司","needAccessCode":true,"vehicles":[{"plate":"粤B171TN","model":"GL8"},{"plate":"粤A7A07K","model":"GL8"},{"plate":"粤SN18R0","model":"GL8"},{"plate":"其他","model":""}],"handlers":["杨长京","赵君辉","王涛","王惠建","张凌源","刘伟英","唐立新","肖兵","杜琛","乔石","范未鹏","李新纪","王昊天","后红刚","符乐","张跳","唐康生"],"accessCodes":[{"code":"ycj330","name":"杨长京"},{"code":"zjh355","name":"赵君辉"},{"code":"wt0765","name":"王涛"},{"code":"whj656","name":"王惠建"},{"code":"zly358","name":"张凌源"},{"code":"lwy858","name":"刘伟英"},{"code":"tlx957","name":"唐立新"},{"code":"xb0193","name":"肖兵"},{"code":"dc0775","name":"杜琛"},{"code":"qs0588","name":"乔石"},{"code":"fwp897","name":"范未鹏"},{"code":"lxj923","name":"李新纪"},{"code":"wht881","name":"王昊天"},{"code":"fy0225","name":"符乐"},{"code":"tks862","name":"唐康生"},{"code":"zt0658","name":"张跳"},{"code":"txt883","name":"唐小涛"},{"code":"dfs687","name":"杜方帅"},{"code":"hhg510","name":"后红刚"}],"cloudQueue":{"enabled":false,"baseUrl":"https://office-queue.fyysecret25.workers.dev"},"updatedAt":"2026-12-17T07:46:19.116Z"};</script>
 
 
   <script>
@@ -1218,6 +1218,59 @@
       } finally {
         clearTimeout(timer);
       }
+    }
+    function ntfyPublishServers() {
+      const out = [];
+      const add = (raw) => {
+        const url = String(raw || '').trim().replace(/\/$/, '');
+        if (url && !out.includes(url)) out.push(url);
+      };
+      const listed = PUB && Array.isArray(PUB.ntfyPublishServers) ? PUB.ntfyPublishServers : [];
+      if (listed.length) listed.forEach(add);
+      else add('https://ntfy.envs.net');
+      if (NTFY && NTFY.server) add(NTFY.server);
+      return out;
+    }
+    function submitFailure(err) {
+      const raw = String((err && err.message) || err || '');
+      if (err && err.name === 'AbortError' || /timeout|超时/i.test(raw)) return new Error('提交超时，请稍后重试');
+      if (/Failed to fetch|NetworkError|Load failed/i.test(raw)) {
+        return new Error('提交没发出去，请关掉页面重新打开后再试');
+      }
+      return err instanceof Error ? err : new Error(raw || '提交失败，请稍后重试');
+    }
+    async function postNtfyMessage(payload, headers) {
+      const body = JSON.stringify(payload);
+      let lastErr = null;
+      const servers = ntfyPublishServers();
+      for (let s = 0; s < servers.length; s++) {
+        const url = servers[s] + '/' + encodeURIComponent(NTFY.topic);
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const nr = await fetch(url, {
+              method: 'POST',
+              headers: Object.assign({
+                'Content-Type': 'application/json; charset=utf-8',
+              }, headers || {}),
+              body: body,
+            });
+            if (nr.status === 429) {
+              lastErr = new Error('提交过于频繁，请等一两分钟再试');
+              if (attempt === 0) await sleep(1200);
+              continue;
+            }
+            if (!nr.ok) {
+              lastErr = new Error('提交失败 HTTP ' + nr.status);
+              break;
+            }
+            return true;
+          } catch (e) {
+            lastErr = e;
+            break;
+          }
+        }
+      }
+      throw submitFailure(lastErr || new Error('提交失败，请稍后重试'));
     }
     function lsGet(key) {
       try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -1382,13 +1435,23 @@
     async function fetchPublicStatusMessages(sinceSpec, allowFallback = true) {
       // ntfy.sh 免费档缓存约 12h；更长的 since（如 7d / 168h）会 HTTP 400。历史记录走 mine.json
       const since = sinceSpec || '12h';
-      const url = `${NTFY.server}/${encodeURIComponent(NTFY.topic)}/json?poll=1&since=${encodeURIComponent(since)}`;
-      const r = await fetchWithTimeout(url, { headers: { Accept: 'application/json' } }, 8000);
-      if (!r.ok) {
-        if (allowFallback && r.status === 400 && since !== '12h') return fetchPublicStatusMessages('12h', false);
-        throw new Error('查询失败 HTTP ' + r.status);
+      const chunks = [];
+      let sawOk = false;
+      for (const server of ntfyPublishServers()) {
+        const pull = (spec) => {
+          const url = `${server}/${encodeURIComponent(NTFY.topic)}/json?poll=1&since=${encodeURIComponent(spec)}`;
+          return fetchWithTimeout(url, { headers: { Accept: 'application/json' } }, 8000);
+        };
+        try {
+          let r = await pull(since);
+          if (!r.ok && allowFallback && r.status === 400 && since !== '12h') r = await pull('12h');
+          if (!r.ok) continue;
+          sawOk = true;
+          chunks.push(await r.text());
+        } catch { /* 换下一条通道 */ }
       }
-      const text = (await r.text()).trim();
+      if (!sawOk) throw new Error('查询失败');
+      const text = chunks.join('\n').trim();
       if (!text) return [];
       const out = [];
       for (const line of text.split('\n')) {
@@ -2172,32 +2235,13 @@
           }
           if (NTFY?.topic) {
             let ntfyOk = false;
-            let ntfyErr = null;
-            for (let i = 0; i < 4 && !ntfyOk; i++) {
-              try {
-                if (i > 0) show('ok', `提交通道繁忙，正在重试（${i}/3）…`);
-                const nr = await fetchWithTimeout(`${NTFY.server}/${encodeURIComponent(NTFY.topic)}`, {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json; charset=utf-8',
-                    Title: 'Trip request',
-                    Tags: 'car,office',
-                  },
-                  body: JSON.stringify(payload),
-                }, 15000);
-                if (nr.status === 429) {
-                  ntfyErr = new Error('提交过于频繁，请等一两分钟再试');
-                  await sleep(1500 * (i + 1));
-                  continue;
-                }
-                if (!nr.ok) throw new Error('提交失败 HTTP ' + nr.status);
-                ntfyOk = true;
-              } catch (e) {
-                ntfyErr = e.name === 'AbortError' ? new Error('提交超时，请稍后重试') : e;
-                if (i < 3) await sleep(1500 * (i + 1));
-              }
+            try {
+              await postNtfyMessage(payload, { Title: 'Trip request', Tags: 'car,office' });
+              ntfyOk = true;
+            } catch (e) {
+              if (!cloudOk) throw e;
             }
-            if (!ntfyOk && !cloudOk) throw (ntfyErr || new Error('提交失败，请稍后重试'));
+            if (!ntfyOk && !cloudOk) throw new Error('提交失败，请稍后重试');
           } else if (!cloudOk) {
             throw new Error('提交失败：当前网络无法连接云端，请联系办公室');
           }
@@ -2519,16 +2563,10 @@
             purpose: rec.purpose || '',
             submittedAt: rec.submittedAt || '',
           };
-          const r = await fetch(`${NTFY.server}/${encodeURIComponent(NTFY.topic)}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json; charset=utf-8',
-              Title: `Trip cancel ${String(rec.id).slice(0, 8)}`,
-              Tags: 'trip_cancel,car',
-            },
-            body: JSON.stringify(payload),
+          await postNtfyMessage(payload, {
+            Title: `Trip cancel ${String(rec.id).slice(0, 8)}`,
+            Tags: 'trip_cancel,car',
           });
-          if (!r.ok) throw new Error('删除发送失败 HTTP ' + r.status);
         } else {
           const qs = accessCode ? `?k=${encodeURIComponent(accessCode)}` : '';
           const r = await fetch(`${VEHICLE_API}/cancel${qs}`, {
