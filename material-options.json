@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T01:08:23.001Z",
+  "updatedAt": "2026-12-17T07:44:34.032Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -74,18 +74,6 @@
       "price": "0.00"
     },
     {
-      "skuKey": "办公用品:::裁纸刀:::14251白色 A4轻型",
-      "code": "0203261116000105",
-      "name": "裁纸刀",
-      "spec": "14251白色 A4轻型",
-      "unit": "台",
-      "category": "办公用品",
-      "available": 1,
-      "vendor": "上海京东鸿为贸易",
-      "location": "仓库",
-      "price": "21.68"
-    },
-    {
       "skuKey": "办公用品:::订书机:::TA570白色 70页",
       "code": "0203261116000106",
       "name": "订书机",
@@ -152,7 +140,7 @@
       "spec": "回形针",
       "unit": "盒",
       "category": "办公用品",
-      "available": 2,
+      "available": 1,
       "vendor": "交接",
       "location": "仓库",
       "price": "0.00"
@@ -372,18 +360,6 @@
       "vendor": "上海京东鸿为贸易",
       "location": "仓库",
       "price": "37.20"
-    },
-    {
-      "skuKey": "办公用品:::硒鼓:::237",
-      "code": "0509260826000302",
-      "name": "硒鼓",
-      "spec": "237",
-      "unit": "个",
-      "category": "办公用品",
-      "available": 1,
-      "vendor": "交接",
-      "location": "仓库",
-      "price": "0.00"
     },
     {
       "skuKey": "办公用品:::硒鼓:::爱思达黑色",
@@ -620,7 +596,7 @@
       "spec": "0.5mm",
       "unit": "支",
       "category": "办公用品",
-      "available": 28,
+      "available": 26,
       "vendor": "上海玺政文化用品",
       "location": "仓库",
       "price": "5.81"
@@ -722,25 +698,37 @@
       "price": "0.00"
     },
     {
+      "skuKey": "生活用品:::e洁抽绳垃圾袋抽绳加厚黑色:::DT134550-120",
+      "code": "0699261215000501",
+      "name": "e洁抽绳垃圾袋抽绳加厚黑色",
+      "spec": "DT134550-120",
+      "unit": "袋",
+      "category": "生活用品",
+      "available": 25,
+      "vendor": "广州晶东贸易",
+      "location": "仓库",
+      "price": "3.30"
+    },
+    {
       "skuKey": "水饮:::瓶装水:::农夫山泉",
       "code": "0408261203001001",
       "name": "瓶装水",
       "spec": "农夫山泉",
       "unit": "箱",
       "category": "水饮",
-      "available": 9,
+      "available": 8,
       "vendor": "叶利辉",
       "location": "仓库、食堂",
       "price": "35.00"
     },
     {
       "skuKey": "水饮:::桶装水:::19L",
-      "code": "0408261209000901",
+      "code": "0408261211001501",
       "name": "桶装水",
       "spec": "19L",
       "unit": "桶",
       "category": "水饮",
-      "available": 20,
+      "available": 17,
       "vendor": "叶利辉",
       "location": "仓库、食堂",
       "price": "20.00"
@@ -752,7 +740,7 @@
       "spec": "88抽",
       "unit": "包",
       "category": "纸品",
-      "available": 51,
+      "available": 130,
       "vendor": "山姆",
       "location": "仓库",
       "price": "3.00"
@@ -764,7 +752,7 @@
       "spec": "110抽",
       "unit": "包",
       "category": "纸品",
-      "available": 19,
+      "available": 328,
       "vendor": "山姆",
       "location": "仓库",
       "price": "2.08"
@@ -776,22 +764,34 @@
       "spec": "德祐",
       "unit": "包",
       "category": "纸品",
-      "available": 2,
+      "available": 1,
       "vendor": "交接",
       "location": "仓库",
       "price": "0.00"
     },
     {
-      "skuKey": "纸品:::湿巾:::维达",
-      "code": "0213260827001201",
+      "skuKey": "纸品:::湿巾:::维达10片×10包",
+      "code": "0213261215006001",
       "name": "湿巾",
-      "spec": "维达",
+      "spec": "维达10片×10包",
       "unit": "包",
       "category": "纸品",
-      "available": 4,
-      "vendor": "交接",
+      "available": 60,
+      "vendor": "京东",
       "location": "仓库",
-      "price": "0.00"
+      "price": "0.87"
+    },
+    {
+      "skuKey": "纸品:::湿巾:::维达80片×12包",
+      "code": "0213261215002401",
+      "name": "湿巾",
+      "spec": "维达80片×12包",
+      "unit": "包",
+      "category": "纸品",
+      "available": 24,
+      "vendor": "京东",
+      "location": "仓库",
+      "price": "11.42"
     },
     {
       "skuKey": "纸品:::湿巾:::心相印.小",
