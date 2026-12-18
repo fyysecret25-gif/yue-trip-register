@@ -135,6 +135,9 @@
       margin: 0;
       overflow: hidden;
     }
+    .row2 > label.handler-field {
+      overflow: visible;
+    }
     .split-row > label > input:not([type="file"]):not(.form-date-picker):not(.form-time-picker),
     .split-row > label > select,
     .row2 > label > input,
@@ -145,6 +148,144 @@
       max-width: 100%;
       padding: 10px 8px;
       box-sizing: border-box;
+    }
+    .handler-combo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 40px;
+      gap: 0;
+      height: 44px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbfcfe;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .handler-combo:focus-within {
+      outline: 2px solid rgba(31, 78, 121, 0.25);
+      border-color: var(--brand2);
+      background: #fff;
+    }
+    .handler-combo #handler {
+      border: 0 !important;
+      border-radius: 0;
+      background: transparent !important;
+      outline: none !important;
+      box-shadow: none !important;
+      height: 100%;
+      min-height: 0;
+      padding: 10px 8px;
+      width: 100%;
+    }
+    .handler-pick {
+      appearance: none;
+      border: 0;
+      border-left: 1px solid var(--line);
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      background: #eef3f8;
+      color: var(--brand);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 0;
+    }
+    .handler-pick:active { background: #e2eaf2; }
+    .handler-sheet-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 240;
+      background: rgba(15, 23, 32, 0.38);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .handler-sheet-mask.is-on { display: block; }
+    .handler-sheet {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 250;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+      max-height: min(70vh, 480px);
+      overflow: hidden;
+      flex-direction: column;
+    }
+    .handler-sheet.show { display: flex; }
+    .handler-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .handler-sheet-close {
+      appearance: none;
+      border: 0;
+      margin: 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #eef2f6;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 0;
+    }
+    .handler-sheet-search {
+      margin: 10px 12px 0;
+      width: calc(100% - 24px);
+      height: 40px;
+      min-height: 40px;
+      box-sizing: border-box;
+    }
+    .handler-sheet-list {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 0 10px;
+      max-height: calc(min(70vh, 480px) - 110px);
+    }
+    .handler-sheet-item {
+      appearance: none;
+      border: 0;
+      background: #fff;
+      width: 100%;
+      margin: 0;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      border-radius: 0;
+      min-height: 48px;
+    }
+    .handler-sheet-item + .handler-sheet-item {
+      border-top: 1px solid var(--line);
+    }
+    .handler-sheet-item:active { background: #eef3f8; }
+    .handler-sheet-item.is-current { color: var(--brand); }
+    .handler-sheet-empty {
+      padding: 20px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    body.handler-sheet-open form > #btn {
+      pointer-events: none;
     }
     .split-row.mileage-row-short {
       grid-template-columns: minmax(0, 1fr) !important;
@@ -1073,8 +1214,11 @@
         <label><span class="field-label req">司机</span>
           <input name="driver" id="driver" required maxlength="40" placeholder="姓名" />
         </label>
-        <label><span class="field-label req">经办人</span>
-          <input type="text" name="handler" id="handler" required maxlength="40" list="handlerOptions" placeholder="选择或填写" autocomplete="off" />
+        <label class="handler-field"><span class="field-label req">经办人</span>
+          <div class="handler-combo">
+            <input type="text" name="handler" id="handler" required maxlength="40" list="handlerOptions" placeholder="选择或填写" autocomplete="off" inputmode="text" />
+            <button type="button" class="handler-pick" id="handlerPick" aria-label="选择经办人" title="选择经办人">▾</button>
+          </div>
         </label>
       </div>
       <datalist id="handlerOptions"></datalist>
@@ -1136,6 +1280,15 @@
       <button type="submit" id="btn">提交登记申请</button>
     </form>
     <div class="photo-menu-mask" id="photoMenuMask" aria-hidden="true"></div>
+    <div class="handler-sheet-mask" id="handlerSheetMask" aria-hidden="true"></div>
+    <div class="handler-sheet" id="handlerSheet" role="dialog" aria-modal="true" aria-labelledby="handlerSheetTitle" hidden>
+      <div class="handler-sheet-head">
+        <span id="handlerSheetTitle">选择经办人</span>
+        <button type="button" class="handler-sheet-close" id="handlerSheetClose">关闭</button>
+      </div>
+      <input type="search" class="handler-sheet-search" id="handlerSheetSearch" placeholder="搜索姓名" enterkeyhint="search" autocomplete="off" />
+      <div class="handler-sheet-list" id="handlerSheetList"></div>
+    </div>
     <div class="msg" id="msg"></div>
     <div class="ok-box" id="okBox">
       <div>已提交，等待办公室同意。申请编号：</div>
@@ -1187,7 +1340,7 @@
   </div>
 
   </div>
-  <script>window.__TRIP_PUBLIC__={"ntfyServer":"https://ntfy.sh","ntfyPublishServers":["https://ntfy.envs.net","https://ntfy.sh"],"ntfyTopic":"yue-trip-lk56m7z8ray1fq293p4d","company":"中铁十八局集团南方工程有限公司","needAccessCode":true,"vehicles":[{"plate":"粤B171TN","model":"GL8"},{"plate":"粤A7A07K","model":"GL8"},{"plate":"粤SN18R0","model":"GL8"},{"plate":"其他","model":""}],"handlers":["杨长京","赵君辉","王涛","王惠建","张凌源","刘伟英","唐立新","肖兵","杜琛","乔石","范未鹏","李新纪","王昊天","后红刚","符乐","张跳","唐康生"],"accessCodes":[{"code":"ycj330","name":"杨长京"},{"code":"zjh355","name":"赵君辉"},{"code":"wt0765","name":"王涛"},{"code":"whj656","name":"王惠建"},{"code":"zly358","name":"张凌源"},{"code":"lwy858","name":"刘伟英"},{"code":"tlx957","name":"唐立新"},{"code":"xb0193","name":"肖兵"},{"code":"dc0775","name":"杜琛"},{"code":"qs0588","name":"乔石"},{"code":"fwp897","name":"范未鹏"},{"code":"lxj923","name":"李新纪"},{"code":"wht881","name":"王昊天"},{"code":"fy0225","name":"符乐"},{"code":"tks862","name":"唐康生"},{"code":"zt0658","name":"张跳"},{"code":"txt883","name":"唐小涛"},{"code":"dfs687","name":"杜方帅"},{"code":"hhg510","name":"后红刚"}],"cloudQueue":{"enabled":false,"baseUrl":"https://office-queue.fyysecret25.workers.dev"},"updatedAt":"2026-12-17T09:05:16.361Z"};</script>
+  <script>window.__TRIP_PUBLIC__={"ntfyServer":"https://ntfy.sh","ntfyPublishServers":["https://ntfy.envs.net","https://ntfy.sh"],"ntfyTopic":"yue-trip-lk56m7z8ray1fq293p4d","company":"中铁十八局集团南方工程有限公司","needAccessCode":true,"vehicles":[{"plate":"粤B171TN","model":"GL8"},{"plate":"粤A7A07K","model":"GL8"},{"plate":"粤SN18R0","model":"GL8"},{"plate":"其他","model":""}],"handlers":["杨长京","赵君辉","王涛","王惠建","张凌源","刘伟英","唐立新","肖兵","杜琛","乔石","范未鹏","李新纪","王昊天","后红刚","符乐","张跳","唐康生"],"accessCodes":[{"code":"ycj330","name":"杨长京"},{"code":"zjh355","name":"赵君辉"},{"code":"wt0765","name":"王涛"},{"code":"whj656","name":"王惠建"},{"code":"zly358","name":"张凌源"},{"code":"lwy858","name":"刘伟英"},{"code":"tlx957","name":"唐立新"},{"code":"xb0193","name":"肖兵"},{"code":"dc0775","name":"杜琛"},{"code":"qs0588","name":"乔石"},{"code":"fwp897","name":"范未鹏"},{"code":"lxj923","name":"李新纪"},{"code":"wht881","name":"王昊天"},{"code":"fy0225","name":"符乐"},{"code":"tks862","name":"唐康生"},{"code":"zt0658","name":"张跳"},{"code":"txt883","name":"唐小涛"},{"code":"dfs687","name":"杜方帅"},{"code":"hhg510","name":"后红刚"}],"cloudQueue":{"enabled":false,"baseUrl":"https://office-queue.fyysecret25.workers.dev"},"updatedAt":"2026-12-18T03:57:39.104Z"};</script>
 
 
   <script>
@@ -1616,18 +1769,93 @@
       if (lastPlate && [...sel.options].some((o) => o.value === lastPlate)) sel.value = lastPlate;
       if (typeof applyPurposeRules === 'function') applyPurposeRules();
     }
+    let handlerNameList = [];
+    function preferNativeHandlerList() {
+      // 微信 / 多数手机 WebView 的 datalist 会卡住已填值，改用底部名单 + 手填
+      try {
+        const ua = navigator.userAgent || '';
+        if (/MicroMessenger/i.test(ua)) return false;
+        if (/Android|iPhone|iPad|iPod/i.test(ua)) return false;
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return false;
+      } catch (e) { /* ignore */ }
+      return true;
+    }
+    function syncHandlerListAttr() {
+      const input = $('handler');
+      if (!input) return;
+      if (preferNativeHandlerList()) input.setAttribute('list', 'handlerOptions');
+      else input.removeAttribute('list');
+    }
     function populateHandlerOptions(handlers) {
-      const list = $('handlerOptions');
-      list.innerHTML = '';
+      handlerNameList = [];
+      const seen = new Set();
       (handlers || []).forEach((n) => {
         const name = String(n || '').trim();
-        if (!name) return;
-        const opt = document.createElement('option');
-        opt.value = name;
-        list.appendChild(opt);
+        if (!name || seen.has(name)) return;
+        seen.add(name);
+        handlerNameList.push(name);
       });
+      const list = $('handlerOptions');
+      if (list) {
+        list.innerHTML = '';
+        handlerNameList.forEach((name) => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          list.appendChild(opt);
+        });
+      }
+      syncHandlerListAttr();
       const lastHandler = localStorage.getItem('trip_handler');
       if (lastHandler && !$('handler').value) $('handler').value = lastHandler;
+    }
+    function closeHandlerSheet() {
+      const sheet = $('handlerSheet');
+      const mask = $('handlerSheetMask');
+      if (sheet) {
+        sheet.classList.remove('show');
+        sheet.hidden = true;
+      }
+      if (mask) {
+        mask.classList.remove('is-on');
+        mask.setAttribute('aria-hidden', 'true');
+      }
+      document.body.classList.remove('handler-sheet-open');
+    }
+    function renderHandlerSheetList(filterText) {
+      const box = $('handlerSheetList');
+      if (!box) return;
+      const q = String(filterText || '').trim().toLowerCase();
+      const current = String(($('handler') && $('handler').value) || '').trim();
+      const rows = handlerNameList.filter((name) => !q || name.toLowerCase().includes(q));
+      if (!rows.length) {
+        box.innerHTML = '<div class="handler-sheet-empty">无匹配姓名，可直接在输入框手填</div>';
+        return;
+      }
+      box.innerHTML = rows.map((name) => {
+        const cur = name === current ? ' is-current' : '';
+        return `<button type="button" class="handler-sheet-item${cur}" data-name="${esc(name)}">${esc(name)}</button>`;
+      }).join('');
+      box.querySelectorAll('.handler-sheet-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-name') || '';
+          if ($('handler')) $('handler').value = name;
+          closeHandlerSheet();
+        });
+      });
+    }
+    function openHandlerSheet() {
+      const sheet = $('handlerSheet');
+      const mask = $('handlerSheetMask');
+      const search = $('handlerSheetSearch');
+      if (!sheet || !mask) return;
+      if (search) search.value = '';
+      renderHandlerSheetList('');
+      sheet.hidden = false;
+      sheet.classList.add('show');
+      mask.classList.add('is-on');
+      mask.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('handler-sheet-open');
+      try { if (search) search.focus(); } catch (e) { /* ignore */ }
     }
 
     function showGateMsg(type, text) {
@@ -1778,6 +2006,25 @@
     $('accessCodeInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') unlockWithCode($('accessCodeInput').value);
     });
+    if ($('handlerPick')) {
+      $('handlerPick').addEventListener('click', (e) => {
+        e.preventDefault();
+        openHandlerSheet();
+      });
+    }
+    if ($('handlerSheetClose')) $('handlerSheetClose').addEventListener('click', closeHandlerSheet);
+    if ($('handlerSheetMask')) $('handlerSheetMask').addEventListener('click', closeHandlerSheet);
+    if ($('handlerSheetSearch')) {
+      $('handlerSheetSearch').addEventListener('input', () => {
+        renderHandlerSheetList($('handlerSheetSearch').value);
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('handler-sheet-open')) {
+        closeHandlerSheet();
+      }
+    });
+    syncHandlerListAttr();
     $('btnLogout').addEventListener('click', logout);
     if (!IS_PUBLIC) {
       $('btnChangeCode').addEventListener('click', openChangeCodeDialog);
