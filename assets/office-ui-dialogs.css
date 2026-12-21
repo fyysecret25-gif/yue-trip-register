@@ -108,6 +108,19 @@ body.office-ios-dialog-open {
   flex: 1 1 100%;
 }
 
+.office-ios-dialog-actions.is-stack {
+  flex-direction: column;
+}
+
+.office-ios-dialog-actions.is-stack .office-ios-dialog-btn {
+  flex: 0 0 auto;
+}
+
+.office-ios-dialog-actions.is-stack .office-ios-dialog-btn + .office-ios-dialog-btn {
+  border-left: none;
+  border-top: 0.5px solid rgba(60, 60, 67, 0.18);
+}
+
 .office-ios-dialog-sheet.is-form {
   width: min(360px, 94vw);
   text-align: left;
