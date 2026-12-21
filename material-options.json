@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T07:12:40.912Z",
+  "updatedAt": "2026-12-21T01:12:27.795Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -320,7 +320,7 @@
       "spec": "塑料",
       "unit": "个",
       "category": "办公用品",
-      "available": 18,
+      "available": 16,
       "vendor": "交接",
       "location": "仓库",
       "price": "0.00"
@@ -704,7 +704,7 @@
       "spec": "DT134550-120",
       "unit": "袋",
       "category": "生活用品",
-      "available": 25,
+      "available": 24,
       "vendor": "广州晶东贸易",
       "location": "仓库",
       "price": "3.30"
@@ -716,7 +716,7 @@
       "spec": "农夫山泉",
       "unit": "箱",
       "category": "水饮",
-      "available": 6,
+      "available": 5,
       "vendor": "叶利辉",
       "location": "仓库、食堂",
       "price": "35.00"
@@ -740,7 +740,7 @@
       "spec": "88抽",
       "unit": "包",
       "category": "纸品",
-      "available": 130,
+      "available": 123,
       "vendor": "山姆",
       "location": "仓库",
       "price": "3.00"
