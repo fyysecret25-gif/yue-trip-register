@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T03:17:11.219Z",
+  "updatedAt": "2026-12-21T03:38:40.338Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -650,18 +650,6 @@
       "price": "884.07"
     },
     {
-      "skuKey": "其他:::鲜切玫瑰红菠萝蜜:::450g",
-      "code": "0612261221000108",
-      "name": "鲜切玫瑰红菠萝蜜",
-      "spec": "450g",
-      "unit": "盒",
-      "category": "其他",
-      "available": 1,
-      "vendor": "沃尔玛广东百货",
-      "location": "仓库",
-      "price": "39.90"
-    },
-    {
       "skuKey": "其他:::AXE斧头牌柠檬护肤洗洁精1.18kg*3瓶7.08斤家庭装可洗果蔬不伤手:::柠檬护肤洗洁精",
       "code": "0612261216000101",
       "name": "AXE斧头牌柠檬护肤洗洁精1.18kg*3瓶7.08斤家庭装可洗果蔬不伤手",
@@ -672,42 +660,6 @@
       "vendor": "广州晶东贸易",
       "location": "仓库",
       "price": "37.11"
-    },
-    {
-      "skuKey": "其他:::Member'sMark每日坚果900g:::",
-      "code": "0612261221000105",
-      "name": "Member'sMark每日坚果900g",
-      "spec": "",
-      "unit": "盒",
-      "category": "其他",
-      "available": 1,
-      "vendor": "沃尔玛广东百货",
-      "location": "仓库",
-      "price": "99.00"
-    },
-    {
-      "skuKey": "其他:::Member'sMark盐焗开心果1.13千克:::1×1.13kg",
-      "code": "0612261221000104",
-      "name": "Member'sMark盐焗开心果1.13千克",
-      "spec": "1×1.13kg",
-      "unit": "袋",
-      "category": "其他",
-      "available": 1,
-      "vendor": "沃尔玛广东百货",
-      "location": "仓库",
-      "price": "99.90"
-    },
-    {
-      "skuKey": "其他:::PAPERSTONEBAKERY炭烤猪肉脯黄油面:::18×1袋",
-      "code": "0612261221000107",
-      "name": "PAPERSTONEBAKERY炭烤猪肉脯黄油面",
-      "spec": "18×1袋",
-      "unit": "箱",
-      "category": "其他",
-      "available": 1,
-      "vendor": "沃尔玛广东百货",
-      "location": "仓库",
-      "price": "59.90"
     },
     {
       "skuKey": "生活用品:::杀蟑饵剂:::拜灭士",
