@@ -74,6 +74,10 @@
         const node = e.target.closest('[data-action]');
         if (!node || !el.contains(node)) return;
         const action = node.getAttribute('data-action');
+        if (action === 'choose') {
+          closeDialog(node.getAttribute('data-choice') || '');
+          return;
+        }
         if (action === 'confirm') {
           const value = typeof opts.getResultOnConfirm === 'function'
             ? opts.getResultOnConfirm(el)
@@ -90,11 +94,36 @@
       activeDialog = { el, resolve, onKeydown: keyHandler };
 
       const focusable = el.querySelector(
-        'input, textarea, select, button[data-action="confirm"], button[data-action="cancel"]',
+        'input, textarea, select, button[data-action="choose"], button[data-action="confirm"], button[data-action="cancel"]',
       );
       if (focusable) focusable.focus();
     });
   }
+
+  /**
+   * 多项里选一个。取消、遮罩、Esc 返回 null。
+   * @param {{ title?: string, message?: string, cancelLabel?: string, choices?: Array<{ id: string, label: string }> }} opts
+   * @returns {Promise<string|null>}
+   */
+  window.officeChoose = function officeChoose(opts = {}) {
+    const title = opts.title || '请选择';
+    const message = opts.message || '';
+    const cancelLabel = opts.cancelLabel || '取消';
+    const choices = Array.isArray(opts.choices) ? opts.choices : [];
+    const buttons = choices.map((choice) => (
+      `<button type="button" class="office-ios-dialog-btn confirm" data-action="choose" data-choice="${esc(choice.id)}">${esc(choice.label)}</button>`
+    )).join('');
+    const sheet = `
+      <div class="office-ios-dialog-sheet">
+        <div class="office-ios-dialog-title">${esc(title)}</div>
+        ${message ? `<div class="office-ios-dialog-message">${esc(message)}</div>` : ''}
+        <div class="office-ios-dialog-actions is-stack">
+          ${buttons}
+          <button type="button" class="office-ios-dialog-btn cancel" data-action="cancel">${esc(cancelLabel)}</button>
+        </div>
+      </div>`;
+    return mountDialog(sheet).then((result) => (typeof result === 'string' && result ? result : null));
+  };
 
   /**
    * @param {{ title?: string, message?: string, confirmLabel?: string, cancelLabel?: string, destructive?: boolean }} opts
