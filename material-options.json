@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T07:44:34.032Z",
+  "updatedAt": "2026-12-22T03:32:52.282Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -12,18 +12,6 @@
       "vendor": "京东",
       "location": "仓库",
       "price": "61.78"
-    },
-    {
-      "skuKey": "办公用品:::3孔插座:::公牛+3USB",
-      "code": "0203261102000202",
-      "name": "3孔插座",
-      "spec": "公牛+3USB",
-      "unit": "个",
-      "category": "办公用品",
-      "available": 2,
-      "vendor": "京东",
-      "location": "仓库",
-      "price": "48.85"
     },
     {
       "skuKey": "办公用品:::办公剪刀:::6009-S黑色 180mm",
@@ -224,7 +212,7 @@
       "spec": "5cm-加厚250g",
       "unit": "只",
       "category": "办公用品",
-      "available": 50,
+      "available": 48,
       "vendor": "京东",
       "location": "仓库",
       "price": "0.90"
@@ -320,7 +308,7 @@
       "spec": "塑料",
       "unit": "个",
       "category": "办公用品",
-      "available": 18,
+      "available": 16,
       "vendor": "交接",
       "location": "仓库",
       "price": "0.00"
@@ -440,7 +428,7 @@
       "spec": "M232dw",
       "unit": "个",
       "category": "办公用品",
-      "available": 3,
+      "available": 2,
       "vendor": "京东",
       "location": "仓库",
       "price": "399.95"
@@ -632,7 +620,7 @@
       "spec": "晨光",
       "unit": "包",
       "category": "办公用品",
-      "available": 16,
+      "available": 10,
       "vendor": "交接",
       "location": "仓库",
       "price": "0.00"
@@ -648,6 +636,42 @@
       "vendor": "京东",
       "location": "仓库",
       "price": "30.90"
+    },
+    {
+      "skuKey": "固资:::AOC显示器:::4K",
+      "code": "0101260901000101",
+      "name": "AOC显示器",
+      "spec": "4K",
+      "unit": "台",
+      "category": "固资",
+      "available": 1,
+      "vendor": "合肥幻启智能科技",
+      "location": "仓库",
+      "price": "884.07"
+    },
+    {
+      "skuKey": "其他:::小象一次性防烫咖啡杯280ml30只(带盖):::30套",
+      "code": "0612261221000301",
+      "name": "小象一次性防烫咖啡杯280ml30只(带盖)",
+      "spec": "30套",
+      "unit": "包",
+      "category": "其他",
+      "available": 3,
+      "vendor": "广州象鲜科技",
+      "location": "仓库",
+      "price": "16.50"
+    },
+    {
+      "skuKey": "其他:::AXE斧头牌柠檬护肤洗洁精1.18kg*3瓶7.08斤家庭装可洗果蔬不伤手:::柠檬护肤洗洁精",
+      "code": "0612261216000101",
+      "name": "AXE斧头牌柠檬护肤洗洁精1.18kg*3瓶7.08斤家庭装可洗果蔬不伤手",
+      "spec": "柠檬护肤洗洁精",
+      "unit": "套",
+      "category": "其他",
+      "available": 1,
+      "vendor": "广州晶东贸易",
+      "location": "仓库",
+      "price": "37.11"
     },
     {
       "skuKey": "生活用品:::杀蟑饵剂:::拜灭士",
@@ -692,7 +716,7 @@
       "spec": "长柄",
       "unit": "把",
       "category": "生活用品",
-      "available": 24,
+      "available": 21,
       "vendor": "交接",
       "location": "仓库",
       "price": "0.00"
@@ -704,7 +728,7 @@
       "spec": "DT134550-120",
       "unit": "袋",
       "category": "生活用品",
-      "available": 25,
+      "available": 24,
       "vendor": "广州晶东贸易",
       "location": "仓库",
       "price": "3.30"
@@ -716,7 +740,7 @@
       "spec": "农夫山泉",
       "unit": "箱",
       "category": "水饮",
-      "available": 8,
+      "available": 5,
       "vendor": "叶利辉",
       "location": "仓库、食堂",
       "price": "35.00"
@@ -728,7 +752,7 @@
       "spec": "19L",
       "unit": "桶",
       "category": "水饮",
-      "available": 17,
+      "available": 15,
       "vendor": "叶利辉",
       "location": "仓库、食堂",
       "price": "20.00"
@@ -740,7 +764,7 @@
       "spec": "88抽",
       "unit": "包",
       "category": "纸品",
-      "available": 130,
+      "available": 103,
       "vendor": "山姆",
       "location": "仓库",
       "price": "3.00"
@@ -752,22 +776,10 @@
       "spec": "110抽",
       "unit": "包",
       "category": "纸品",
-      "available": 328,
+      "available": 323,
       "vendor": "山姆",
       "location": "仓库",
       "price": "2.08"
-    },
-    {
-      "skuKey": "纸品:::湿巾:::德祐",
-      "code": "0612260826000201",
-      "name": "湿巾",
-      "spec": "德祐",
-      "unit": "包",
-      "category": "纸品",
-      "available": 1,
-      "vendor": "交接",
-      "location": "仓库",
-      "price": "0.00"
     },
     {
       "skuKey": "纸品:::湿巾:::维达10片×10包",
@@ -810,6 +822,8 @@
     "水饮",
     "纸品",
     "办公用品",
+    "固资",
+    "其他",
     "生活用品",
     "安全防护用品"
   ]
