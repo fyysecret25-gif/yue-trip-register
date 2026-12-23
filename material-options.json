@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T07:27:29.187Z",
+  "updatedAt": "2026-12-23T08:34:52.211Z",
   "items": [
     {
       "skuKey": "安全防护用品:::手持干粉灭火器:::4KG",
@@ -212,7 +212,7 @@
       "spec": "5cm-加厚250g",
       "unit": "只",
       "category": "办公用品",
-      "available": 48,
+      "available": 46,
       "vendor": "京东",
       "location": "仓库",
       "price": "0.90"
@@ -729,7 +729,7 @@
       "unit": "箱",
       "category": "水饮",
       "available": 5,
-      "vendor": "叶利辉",
+      "vendor": "顺旺副食商行",
       "location": "仓库、食堂",
       "price": "35.00"
     },
@@ -741,7 +741,7 @@
       "unit": "桶",
       "category": "水饮",
       "available": 14,
-      "vendor": "叶利辉",
+      "vendor": "顺旺副食商行",
       "location": "仓库、食堂",
       "price": "20.00"
     },
