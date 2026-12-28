@@ -1363,26 +1363,20 @@ body.register-page button.primary,
     padding: 12px;
   }
 
+  body.register-page .item-row .item-cat-name,
   body.register-page .item-row .row3 {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.75fr) minmax(0, 0.85fr);
     column-gap: 10px;
   }
 
-  body.register-page .item-row .item-cat-name {
-    display: grid;
-    grid-template-columns: 1fr;
-    row-gap: 10px;
-    column-gap: 10px;
-  }
-
   body.register-page .item-row .item-cat-name > .item-name-field {
-    grid-column: 1 / -1;
+    grid-column: 2 / -1;
   }
 
   body.register-page .item-row .item-cat-name > label {
     min-width: 0;
-    overflow: visible;
+    overflow: hidden;
   }
 
   body.register-page form:has(#btn:not([disabled])),
