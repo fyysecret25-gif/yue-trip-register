@@ -187,6 +187,44 @@ body.with-chrome {
   padding-top: var(--chrome-h);
 }
 
+html.is-office-demo {
+  --chrome-h: calc(var(--chrome-nav-h) + 36px);
+}
+
+.office-demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 6px 16px;
+  background: #1d1d1f;
+  color: #f5f5f7;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.office-demo-banner[hidden] {
+  display: none;
+}
+
+.office-demo-exit {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #f5f5f7;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chrome-btn.chrome-demo.is-active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #f5f5f7;
+}
+
 .office-skip-link {
   position: fixed;
   top: 8px;
