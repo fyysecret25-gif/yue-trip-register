@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="form-version" content="2026-12-30T10:45:28.416Z" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#e8e8ed" />
+  <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="查看今天和明天的早中晚餐人数" />
+  <title>就餐人数</title>
+  <style>
+    :root {
+      --bg: #e8e8ed;
+      --card: #ffffff;
+      --ink: #1c1c1e;
+      --muted: #3a3a3c;
+      --line: #c6c6cc;
+      --brand: #0071e3;
+      --danger: #b42318;
+      --ok: #1b7a4e;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 16px max(16px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    .wrap { max-width: 440px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; }
+    .sub { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      margin-bottom: 14px;
+    }
+    .gate { display: grid; gap: 12px; }
+    label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #fafafc;
+      color: var(--ink);
+    }
+    .who { margin: 0 0 12px; font-size: 15px; font-weight: 600; text-align: center; }
+    .day-kicker { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; text-align: center; }
+    .day-main { margin: 6px 0 0; font-size: 22px; font-weight: 700; text-align: center; }
+    .day-week { margin: 2px 0 12px; font-size: 16px; font-weight: 700; text-align: center; }
+    .meals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    html.is-android .meals { gap: 6px; }
+    .meal {
+      background: #f2f2f7;
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .meal b { display: block; font-size: 28px; line-height: 1.1; }
+    .meal span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .hint { margin: 12px 0 0; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.5; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    html.is-android .actions { gap: 10px; }
+    button.primary, button.ghost, button.login {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    button.primary, button.login {
+      border: 0;
+      background: var(--brand);
+      color: #fff;
+    }
+    button.ghost {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+    }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .msg { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; text-align: center; }
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: var(--danger); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>中铁十八局集团南方工程有限公司</h1>
+      <p class="sub">就餐人数</p>
+    </header>
+
+    <section class="card gate" id="gateBox">
+      <label>登记口令
+        <input id="accessCodeInput" type="text" autocomplete="off" spellcheck="false" placeholder="个人口令" />
+      </label>
+      <button type="button" class="login" id="btnUnlock">登录</button>
+      <button type="button" class="ghost" id="btnGateExit">退出</button>
+      <p class="msg" id="gateMsg"></p>
+    </section>
+
+    <div class="hidden" id="appMain">
+      <p class="who" id="whoami">您好</p>
+      <section class="card">
+        <p class="day-kicker">今天做饭</p>
+        <p class="day-main" id="todayLabel">—</p>
+        <p class="day-week" id="todayWeek">—</p>
+        <div class="meals">
+          <div class="meal"><b id="todayBreakfast">0</b><span>早餐</span></div>
+          <div class="meal"><b id="todayLunch">0</b><span>午餐</span></div>
+          <div class="meal"><b id="todayDinner">0</b><span>晚餐</span></div>
+        </div>
+      </section>
+      <section class="card">
+        <p class="day-kicker">明天已登记</p>
+        <p class="day-main" id="tomorrowLabel">—</p>
+        <p class="day-week" id="tomorrowWeek">—</p>
+        <div class="meals">
+          <div class="meal"><b id="tomorrowBreakfast">0</b><span>早餐</span></div>
+          <div class="meal"><b id="tomorrowLunch">0</b><span>午餐</span></div>
+          <div class="meal"><b id="tomorrowDinner">0</b><span>晚餐</span></div>
+        </div>
+        <p class="hint" id="updatedHint">人数会自动刷新</p>
+      </section>
+      <div class="actions">
+        <button type="button" class="primary" id="btnReload">刷新</button>
+        <button type="button" class="ghost" id="btnExit">退出</button>
+      </div>
+      <p class="msg" id="formMsg"></p>
+    </div>
+  </div>
+
+  <script>window.__MEAL_KITCHEN__={"ntfyServer":"https://ntfy.sh","ntfyPublishServers":["https://ntfy.envs.net","https://ntfy.sh"],"ntfyTopic":"yue-trip-lk56m7z8ray1fq293p4d","viewers":[{"code":"dfs687","name":"杜方帅"}],"updatedAt":"2026-12-30T10:45:28.416Z"};</script>
+  <script>
+    const PUB = window.__MEAL_KITCHEN__ || null;
+    const IS_PUBLIC = Boolean(PUB && PUB.ntfyTopic);
+    const STORE_CODE = 'meal_kitchen_code';
+    let accessCode = '';
+    let accessName = '';
+    let refreshTimer = 0;
+
+    const $ = (id) => document.getElementById(id);
+
+    function detectClient() {
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) document.documentElement.classList.add('is-android');
+      if (/iPhone|iPad|iPod/i.test(ua)) document.documentElement.classList.add('is-ios');
+    }
+
+    function showMsg(el, text, ok) {
+      el.textContent = text || '';
+      el.className = 'msg' + (text ? (ok ? ' ok' : ' err') : '');
+    }
+
+    function shanghaiParts(now = new Date()) {
+      const fmt = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Shanghai',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+      });
+      const bag = {};
+      for (const part of fmt.formatToParts(now)) {
+        if (part.type !== 'literal') bag[part.type] = part.value;
+      }
+      return { ymd: `${bag.year}-${bag.month}-${bag.day}` };
+    }
+
+    function addDaysYmd(ymd, days) {
+      const [y, m, d] = ymd.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+    }
+
+    function weekdayLabel(ymd) {
+      const names = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      const [y, m, d] = ymd.split('-').map(Number);
+      return names[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    }
+
+    function dateLabel(ymd) {
+      const [y, m, d] = ymd.split('-').map(Number);
+      return `${y}年${m}月${d}日`;
+    }
+
+    function emptyDay(ymd) {
+      return {
+        mealDate: ymd,
+        mealDateLabel: dateLabel(ymd),
+        weekday: weekdayLabel(ymd),
+        breakfast: 0,
+        lunch: 0,
+        dinner: 0,
+      };
+    }
+
+    function ntfyServers() {
+      const out = [];
+      const add = (raw) => {
+        const url = String(raw || '').trim().replace(/\/$/, '');
+        if (url && !out.includes(url)) out.push(url);
+      };
+      (PUB && PUB.ntfyPublishServers || []).forEach(add);
+      if (!out.length) add('https://ntfy.envs.net');
+      if (PUB && PUB.ntfyServer) add(PUB.ntfyServer);
+      return out;
+    }
+
+    function resolveViewer(code) {
+      const c = String(code || '').trim().toLowerCase();
+      return ((PUB && PUB.viewers) || []).find((row) => String(row.code || '').trim().toLowerCase() === c) || null;
+    }
+
+    function countsFromPeople(people, ymd) {
+      const rows = [...people.values()].filter((row) => row.mealDate === ymd);
+      return {
+        mealDate: ymd,
+        mealDateLabel: dateLabel(ymd),
+        weekday: weekdayLabel(ymd),
+        breakfast: rows.filter((row) => row.breakfast).length,
+        lunch: rows.filter((row) => row.lunch).length,
+        dinner: rows.filter((row) => row.dinner).length,
+      };
+    }
+
+    function renderDay(prefix, day) {
+      $(prefix + 'Label').textContent = day.mealDateLabel || dateLabel(day.mealDate);
+      $(prefix + 'Week').textContent = day.weekday || weekdayLabel(day.mealDate);
+      $(prefix + 'Breakfast').textContent = String(day.breakfast || 0);
+      $(prefix + 'Lunch').textContent = String(day.lunch || 0);
+      $(prefix + 'Dinner').textContent = String(day.dinner || 0);
+    }
+
+    function applySummary(today, tomorrow, updatedAt) {
+      renderDay('today', today);
+      renderDay('tomorrow', tomorrow);
+      const stamp = updatedAt ? new Date(updatedAt) : new Date();
+      const hh = String(stamp.getHours()).padStart(2, '0');
+      const mm = String(stamp.getMinutes()).padStart(2, '0');
+      $('updatedHint').textContent = `更新于 ${hh}:${mm}，只显示人数`;
+    }
+
+    async function fetchJson(url) {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) throw new Error('读取失败');
+      return r.json();
+    }
+
+    async function loadPublicNtfyPeople() {
+      const people = new Map();
+      if (!IS_PUBLIC) return people;
+      for (const server of ntfyServers()) {
+        try {
+          const r = await fetch(`${server}/${encodeURIComponent(PUB.ntfyTopic)}/json?poll=1&since=12h`, { cache: 'no-store' });
+          if (!r.ok) continue;
+          const text = await r.text();
+          for (const line of text.split('\n')) {
+            if (!line.trim()) continue;
+            let msg;
+            try { msg = JSON.parse(line); } catch { continue; }
+            let body = msg;
+            if (typeof msg.message === 'string') {
+              try { body = JSON.parse(msg.message); } catch { continue; }
+            }
+            if (!body || (body.type !== 'meal_request' && body.type !== 'meal_status')) continue;
+            if (body.status === 'denied') continue;
+            const name = String(body.accessName || body.name || '').trim();
+            const mealDate = String(body.mealDate || '').trim();
+            if (!name || !mealDate) continue;
+            const key = `${mealDate}::${name}`;
+            const prev = people.get(key);
+            const submittedAt = String(body.submittedAt || body.publishedAt || '');
+            if (prev && String(prev.submittedAt || '') > submittedAt) continue;
+            people.set(key, {
+              name,
+              mealDate,
+              breakfast: !!body.breakfast,
+              lunch: !!body.lunch,
+              dinner: !!body.dinner,
+              submittedAt,
+            });
+          }
+          break;
+        } catch (_) { /* 换线路 */ }
+      }
+      return people;
+    }
+
+    async function loadCounts() {
+      const today = shanghaiParts().ymd;
+      const tomorrow = addDaysYmd(today, 1);
+      if (!IS_PUBLIC) {
+        const r = await fetch('/api/canteen/meal/kitchen', {
+          headers: { 'X-Access-Code': accessCode },
+          cache: 'no-store',
+        });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || '读取失败');
+        const days = Array.isArray(data.days) ? data.days : [];
+        applySummary(
+          days.find((row) => row.mealDate === today) || emptyDay(today),
+          days.find((row) => row.mealDate === tomorrow) || emptyDay(tomorrow),
+          data.updatedAt,
+        );
+        return;
+      }
+      let fileDays = [];
+      let updatedAt = '';
+      try {
+        const file = await fetchJson(`./meal-summary.json?t=${Date.now()}`);
+        fileDays = Array.isArray(file.days) ? file.days : [];
+        updatedAt = file.updatedAt || '';
+      } catch (_) { /* 公网人数文件尚未生成时，改用即时登记 */ }
+      const live = await loadPublicNtfyPeople();
+      const todayFile = fileDays.find((row) => row.mealDate === today) || emptyDay(today);
+      const tomorrowFile = fileDays.find((row) => row.mealDate === tomorrow) || emptyDay(tomorrow);
+      const tomorrowLive = countsFromPeople(live, tomorrow);
+      const liveTomorrowCount = [...live.values()].filter((row) => row.mealDate === tomorrow).length;
+      const fileUpdated = Date.parse(updatedAt || '') || 0;
+      const liveLatest = Math.max(0, ...[...live.values()].map((row) => Date.parse(row.submittedAt || '') || 0));
+      const useLiveTomorrow = liveTomorrowCount > 0 && (!fileDays.length || liveLatest > fileUpdated);
+      applySummary(
+        todayFile,
+        useLiveTomorrow ? tomorrowLive : tomorrowFile,
+        updatedAt || new Date().toISOString(),
+      );
+    }
+
+    async function enterApp() {
+      $('gateBox').classList.add('hidden');
+      $('appMain').classList.remove('hidden');
+      $('whoami').textContent = accessName ? `${accessName}，就餐人数` : '就餐人数';
+      await loadCounts();
+      if (refreshTimer) clearInterval(refreshTimer);
+      refreshTimer = setInterval(() => {
+        loadCounts().catch(() => {});
+      }, 30000);
+    }
+
+    async function unlockWithCode(code) {
+      const c = String(code || '').trim();
+      if (!c) {
+        showMsg($('gateMsg'), '请填写登记口令', false);
+        return;
+      }
+      $('btnUnlock').disabled = true;
+      showMsg($('gateMsg'), '正在验证…', true);
+      try {
+        if (IS_PUBLIC) {
+          const row = resolveViewer(c);
+          if (!row) throw new Error('没有查看权限');
+          accessCode = c;
+          accessName = row.name || '';
+        } else {
+          const r = await fetch('/api/canteen/meal/kitchen/session?k=' + encodeURIComponent(c), {
+            headers: { 'X-Access-Code': c },
+          });
+          const data = await r.json();
+          if (!r.ok) throw new Error(data.error || '没有查看权限');
+          accessCode = c;
+          accessName = data.name || '';
+        }
+        localStorage.setItem(STORE_CODE, c);
+        showMsg($('gateMsg'), '', true);
+        await enterApp();
+      } catch (e) {
+        showMsg($('gateMsg'), e.message || '登录失败', false);
+      } finally {
+        $('btnUnlock').disabled = false;
+      }
+    }
+
+    function closePage() {
+      const weixin = window.WeixinJSBridge;
+      if (weixin && typeof weixin.call === 'function') {
+        weixin.call('closeWindow');
+        return;
+      }
+      if (window.history.length > 1) {
+        window.history.back();
+        return;
+      }
+      window.close();
+      showMsg($('appMain').classList.contains('hidden') ? $('gateMsg') : $('formMsg'), '请点右上角关闭本页', true);
+    }
+
+    function logoutOrClose() {
+      localStorage.removeItem(STORE_CODE);
+      accessCode = '';
+      accessName = '';
+      if (refreshTimer) clearInterval(refreshTimer);
+      closePage();
+    }
+
+    detectClient();
+    $('btnUnlock').addEventListener('click', () => unlockWithCode($('accessCodeInput').value));
+    $('accessCodeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlockWithCode($('accessCodeInput').value);
+    });
+    $('btnGateExit').addEventListener('click', logoutOrClose);
+    $('btnExit').addEventListener('click', logoutOrClose);
+    $('btnReload').addEventListener('click', () => {
+      loadCounts()
+        .then(() => showMsg($('formMsg'), '已刷新', true))
+        .catch((e) => showMsg($('formMsg'), e.message || '刷新失败', false));
+    });
+    const saved = localStorage.getItem(STORE_CODE);
+    if (saved) {
+      $('accessCodeInput').value = saved;
+      unlockWithCode(saved);
+    }
+  </script>
+</body>
+</html>
